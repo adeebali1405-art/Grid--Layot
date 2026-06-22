@@ -1,0 +1,83 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    padding: 20px;
+}
+
+/* Main Grid Container */
+.grid-container {
+    display: grid;
+    grid-template-columns: 240px 1fr; /* Sidebar is 240px, Main content takes rest */
+    grid-template-rows: auto auto 1fr auto;
+    gap: 20px; /* Space between elements (Gutters) */
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 90vh;
+}
+
+/* Assigning Grid Areas */
+.header {
+    grid-column: 1 / -1; /* Takes full width */
+    background-color: #1e293b;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.sidebar {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.main-content {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Cards Section using auto-fit Grid */
+.cards-area {
+    grid-column: 1 / -1; /* Full width below main content */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive Cards */
+    gap: 20px;
+}
+
+.card {
+    background-color: #3b82f6;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.footer {
+    grid-column: 1 / -1; /* Full width */
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Responsive Design for Mobile Screens */
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: 1fr; /* Mobile par sab ek single column mein ho jayega */
+    }
+    
+    .sidebar {
+        grid-row: auto;
+    }
+}
